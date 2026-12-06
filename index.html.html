@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vishal Rana – Site Reliability Engineer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#04070f;--ink:#eaf2ff;--muted:#9db0cf;--line:rgba(140,170,220,.22);--cy:#22d3ee;--vi:#8b5cf6;--ok:#34d399;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,Arial,sans-serif;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:8px}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.14),rgba(139,92,246,.07) 45%,transparent 68%);pointer-events:none;z-index:1;mix-blend-mode:screen}
+@media (hover:none){#glow{display:none}}
+.hero{position:relative;height:100vh;height:100svh;min-height:680px;overflow:hidden;background:radial-gradient(ellipse at 72% 42%,#142a58 0%,#070d1c 55%,#04070f 100%)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#c:active{cursor:grabbing}
+.copy{position:relative;z-index:2;pointer-events:none;max-width:660px;padding:clamp(26px,6vh,70px) 24px 0 clamp(20px,6vw,90px)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.1);color:#86efc4;font-size:14px;font-weight:500}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.35}}
+h1{font-size:clamp(44px,8vw,96px);line-height:.98;margin:18px 0 12px;letter-spacing:-.035em;background:linear-gradient(100deg,#fff 10%,#8fe9ff 40%,#b79bff 70%,#fff 95%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:-220% 0}}
+.role{font-size:clamp(18px,2.4vw,26px);font-weight:600;margin:0 0 12px}
+.lead{color:var(--muted);font-size:17px;max-width:50ch;margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+.btn{padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);transition:transform .2s}
+.btn.p{background:linear-gradient(120deg,var(--cy),var(--vi));color:#04101f;border-color:transparent;box-shadow:0 10px 34px -8px rgba(34,211,238,.7)}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.term{margin-top:26px;max-width:470px;border-radius:14px;border:1px solid var(--line);background:rgba(4,10,22,.78);backdrop-filter:blur(8px);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.tb{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--muted)}
+.tb i{width:9px;height:9px;border-radius:50%;background:#ef4444}.tb i:nth-child(2){background:#f59e0b}.tb i:nth-child(3){background:#22c55e}
+.tb span{margin-left:8px;font-size:12px}
+#tout{margin:0;padding:12px 14px;min-height:112px;color:#bfe9ff;white-space:pre-wrap}
+#tout b{color:var(--ok);font-weight:500}
+@media (max-width:900px){.term{display:none}}
+.hint{position:absolute;z-index:2;left:0;right:0;bottom:16px;text-align:center;color:var(--muted);font-size:14px;pointer-events:none}
+#tip{position:fixed;z-index:9;pointer-events:none;opacity:0;transition:opacity .15s;max-width:250px;padding:10px 14px;border-radius:12px;background:rgba(8,16,32,.94);border:1px solid var(--line);font-size:14px}
+#tip b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px}
+#tip span{color:var(--muted)}
+.mq{overflow:hidden;border-block:1px solid var(--line);background:rgba(10,20,40,.6);padding:14px 0}
+.mq div{display:flex;gap:14px;width:max-content;animation:mq 34s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+main{max-width:1040px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+section{padding:84px 0 0}
+h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;perspective:1100px}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,opacity .8s,translate .8s;background:linear-gradient(150deg,rgba(40,70,130,.4),rgba(12,22,46,.65));border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(6px);will-change:transform;opacity:0;translate:0 60px}
+.tilt.in{opacity:1;translate:0 0}
+.tilt:hover{border-color:rgba(34,211,238,.6);box-shadow:0 20px 60px -20px rgba(34,211,238,.45)}
+.tilt h3{font-size:20px;margin-bottom:10px;transform:translateZ(34px)}
+.tilt p{margin:0;color:var(--muted);transform:translateZ(16px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;transform:translateZ(20px)}
+.chip{padding:6px 13px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--c);color:var(--ink);background:rgba(8,16,32,.65);box-shadow:0 0 14px -4px var(--c);white-space:nowrap}
+.meta{color:var(--cy)!important;font-size:14px;font-weight:600;margin-bottom:8px!important}
+.big{grid-column:1/-1;border-color:rgba(139,92,246,.55)}
+.big h3{font-size:26px}
+.step{font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:700;color:var(--cy);margin-bottom:8px;transform:translateZ(24px)}
+.cta{margin:90px 0 60px;padding:40px 32px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(34,211,238,.2),rgba(139,92,246,.26));display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta p{margin:6px 0 0;color:var(--muted)}
+.nogl #c,.nogl .hint{display:none}.nogl .hero{height:auto;min-height:0;padding-bottom:50px}
+@media (max-width:760px){.copy{max-width:none}.hero{min-height:740px}}
+@media (prefers-reduced-motion:reduce){.tilt{transition:none;opacity:1;translate:none}h1,.mq div,.badge i{animation:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<header class="hero" id="hero">
+  <canvas id="c" aria-label="Interactive 3D map of my skills. Drag to rotate, click to send a pulse."></canvas>
+  <div class="copy">
+    <span class="badge"><i></i>All systems operational</span>
+    <h1>Vishal Rana</h1>
+    <p class="role">Site Reliability Engineer at Planetcast Media Services</p>
+    <p class="lead">I make OTT platforms like Foxtel and Tonton reliable, observable and quick to recover. 2+ years as an SRE, 4+ years across fintech and OTT.</p>
+    <div class="btns">
+      <a class="btn p" href="https://www.linkedin.com/in/vishal-rana-7a817a251/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="#stack">See my stack</a>
+    </div>
+    <div class="term"><div class="tb"><i></i><i></i><i></i><span>sre-console (demo)</span></div><pre id="tout"></pre></div>
+  </div>
+  <div class="hint">Drag to rotate. Click to send a pulse. Hover a skill.</div>
+</header>
+<div id="tip" role="tooltip"><b></b><span></span></div>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<main>
+  <section>
+    <h2>How I run an incident</h2>
+    <p class="sub">The loop I follow when something breaks, from the first alert to the fix that stops it coming back.</p>
+    <div class="grid">
+      <div class="tilt"><div class="step">1 · Detect</div><h3>Catch it early</h3><p>Grafana dashboards and CloudWatch alarms flag the problem before users do.</p></div>
+      <div class="tilt"><div class="step">2 · Triage</div><h3>Find the cause</h3><p>Kibana logs and metrics narrow down what changed and how far it spreads.</p></div>
+      <div class="tilt"><div class="step">3 · Restore</div><h3>Bring it back</h3><p>Fix or roll back and bring the service back within the agreed SLA.</p></div>
+      <div class="tilt"><div class="step">4 · Learn</div><h3>Root cause</h3><p>RCA with development and infrastructure teams to find the real reason.</p></div>
+      <div class="tilt"><div class="step">5 · Prevent</div><h3>Stop the repeat</h3><p>Add alerts, Bash health checks and automation so it doesn’t happen again.</p></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>My stack</h2>
+    <p class="sub">The tools I use to run, watch and automate platforms.</p>
+    <div class="grid">
+      <div class="tilt"><h3>Containers &amp; cloud</h3><div class="chips"><span class="chip" style="--c:#60a5fa">Kubernetes</span><span class="chip" style="--c:#38bdf8">Docker</span><span class="chip" style="--c:#fbbf24">AWS</span></div></div>
+      <div class="tilt"><h3>Observability</h3><div class="chips"><span class="chip" style="--c:#fb923c">Grafana</span><span class="chip" style="--c:#2dd4bf">Kibana</span><span class="chip" style="--c:#c084fc">AWS CloudWatch</span></div></div>
+      <div class="tilt"><h3>Automation</h3><div class="chips"><span class="chip" style="--c:#4ade80">Shell scripting</span><span class="chip" style="--c:#f472b6">Linux</span><span class="chip" style="--c:#f87171">Git</span></div></div>
+      <div class="tilt"><h3>Data</h3><div class="chips"><span class="chip" style="--c:#a78bfa">SQL</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <p class="sub">OTT streaming for clients in Australia, Malaysia and New Zealand, and a fintech payments app in Nigeria.</p>
+    <div class="grid">
+      <div class="tilt big"><p class="meta">Jul 2024 – Present</p><h3>Site Reliability Engineer</h3><p><b>Planetcast Media Services Ltd.</b></p><p style="margin-top:10px">Reliability of large-scale OTT applications, including Foxtel (Australia) and Tonton (Malaysia). I lead P1/P2 incident response, build monitoring and alerting with Grafana, Kibana and AWS CloudWatch, automate log checks and health checks with Bash, and drive RCA with development and infrastructure teams so failures don’t repeat. Employee of the Month for production stability.</p></div>
+      <div class="tilt"><p class="meta">Oct 2022 – Jul 2024</p><h3>Application Support Engineer</h3><p><b>Saro Tech Solution</b></p><p style="margin-top:8px">Kept NowNow, a Nigerian digital payments app, and its POS systems running. Traced transaction failures to root cause with SQL validation and reconciliation, and handled release validation.</p></div>
+      <div class="tilt"><p class="meta">2021 – 2023 (completed 2024)</p><h3>MCA</h3><p>Hi-Tech Institute of Engineering &amp; Technology, Ghaziabad (AKTU)</p></div>
+      <div class="tilt"><p class="meta">2021</p><h3>BCA</h3><p>Chaudhary Charan Singh University, Meerut</p></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div><h2>Let’s talk reliability</h2><p>Open to SRE and platform roles.</p></div>
+    <a class="btn p" href="https://www.linkedin.com/in/vishal-rana-7a817a251/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var skills=[
+["Kubernetes","#60a5fa","Running and troubleshooting workloads"],
+["AWS","#fbbf24","Cloud infrastructure and operations"],
+["Docker","#38bdf8","Building and debugging container images"],
+["Linux","#f472b6","Server administration and debugging"],
+["Shell scripting","#4ade80","Health checks and log monitoring scripts"],
+["Grafana","#fb923c","Dashboards and alerting for service health"],
+["Kibana","#2dd4bf","Log search to trace incidents"],
+["CloudWatch","#c084fc","Alarms that catch critical issues early"],
+["SQL","#a78bfa","Querying data to find root causes"],
+["Git","#f87171","Version control and change tracking"]];
+
+// marquee
+var mq=document.getElementById('mq'),h='';
+for(var r=0;r<2;r++)skills.forEach(function(k){h+='<span class="chip" style="--c:'+k[1]+'">'+k[0]+'</span>';});
+mq.innerHTML=h;
+
+// cursor glow
+var glow=document.getElementById('glow');
+document.addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+
+// card tilt + reveal
+var tilts=document.querySelectorAll('.tilt');
+tilts.forEach(function(el){
+  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform='rotateY('+(x*16)+'deg) rotateX('+(-y*16)+'deg) translateZ(10px)';});
+  el.addEventListener('pointerleave',function(){el.style.transform='';});
+});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var d=Array.prototype.indexOf.call(e.target.parentNode.children,e.target)*90;
+    setTimeout(function(){e.target.classList.add('in');},d);io.unobserve(e.target);}});},{threshold:.15});
+  tilts.forEach(function(t){io.observe(t);});
+}else tilts.forEach(function(t){t.classList.add('in');});
+
+// terminal demo
+var out=document.getElementById('tout');
+var script=[["$ kubectl get pods -n prod",1],["api-gateway   1/1   <b>Running</b>",0],["$ cloudwatch alarms --state ALARM",1],["<b>0 alarms firing</b>",0],["$ grafana dashboards --status",1],["<b>all panels healthy</b>",0]];
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function typeLoop(){
+  if(reduce){out.innerHTML=script.map(function(s){return s[0];}).join('\n');return;}
+  while(true){var txt='';
+    for(var i=0;i<script.length;i++){var s=script[i];
+      if(s[1]){for(var c=1;c<=s[0].length;c++){out.innerHTML=txt+s[0].slice(0,c)+'▌';await sleep(32);}txt+=s[0]+'\n';out.innerHTML=txt;await sleep(350);}
+      else{txt+=s[0]+'\n';out.innerHTML=txt;await sleep(450);}}
+    await sleep(2800);}
+}
+typeLoop();
+
+// 3D scene
+var hero=document.getElementById('hero'),canvas=document.getElementById('c'),tip=document.getElementById('tip');
+var renderer;
+try{ if(!window.THREE) throw 0; renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true}); }
+catch(e){ document.body.classList.add('nogl'); return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(50,1,.1,200);
+var group=new THREE.Group();scene.add(group);
+function glowTex(){var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'rgba(140,235,255,1)');gr.addColorStop(.35,'rgba(70,130,255,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
+var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,1),new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.95}));
+var core2=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,0),new THREE.MeshBasicMaterial({color:0x8b5cf6,wireframe:true,transparent:true,opacity:.5}));
+var inner=new THREE.Mesh(new THREE.SphereGeometry(.62,32,32),new THREE.MeshBasicMaterial({color:0x2f6bff}));
+var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));glow.scale.set(5,5,1);
+group.add(core,core2,inner,glow);
+[2.3,3.2,4.1].forEach(function(r,i){var m=new THREE.Mesh(new THREE.TorusGeometry(r,.014,8,160),new THREE.MeshBasicMaterial({color:i%2?0x8b5cf6:0x22d3ee,transparent:true,opacity:.4}));
+  m.rotation.x=Math.PI/2+(i-1)*.35;m.rotation.y=i*.5;group.add(m);});
+// shock spheres
+var shocks=[0,.5].map(function(o){var m=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.3,depthWrite:false}));m.userData={o:o};group.add(m);return m;});
+// nebula ring
+var np=[],nc=[],c1=new THREE.Color(0x22d3ee),c2=new THREE.Color(0xb06bff);
+for(var i=0;i<1300;i++){var a=Math.random()*6.283,rr=5.4+(Math.random()+Math.random()-1)*1.6,y=(Math.random()-.5)*.8,m=c1.clone().lerp(c2,Math.random());
+  np.push(Math.cos(a)*rr,y,Math.sin(a)*rr);nc.push(m.r,m.g,m.b);}
+var ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(np,3));ng.setAttribute('color',new THREE.Float32BufferAttribute(nc,3));
+var nebula=new THREE.Points(ng,new THREE.PointsMaterial({size:.07,vertexColors:true,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
+nebula.rotation.x=.4;group.add(nebula);
+function label(text,color){var c=document.createElement('canvas');c.width=512;c.height=128;var g=c.getContext('2d');
+  g.fillStyle='rgba(8,16,32,.92)';g.strokeStyle=color;g.lineWidth=5;g.beginPath();
+  if(g.roundRect)g.roundRect(6,14,500,100,50);else g.rect(6,14,500,100);g.fill();g.stroke();
+  g.fillStyle=color;g.beginPath();g.arc(52,64,13,0,7);g.fill();
+  g.fillStyle='#fff';g.font='700 46px Inter,Arial,sans-serif';g.textBaseline='middle';g.fillText(text,82,66);
+  var s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));s.scale.set(2,.5,1);s.renderOrder=5;return s;}
+var sprites=[],packets=[],n=skills.length;
+skills.forEach(function(k,i){
+  var y=1-(i/(n-1))*2,r=Math.sqrt(1-y*y),th=i*2.399963,rad=3.2+(i%3)*.55;
+  var pos=new THREE.Vector3(Math.cos(th)*r*rad,y*rad*.8,Math.sin(th)*r*rad);
+  var s=label(k[0],k[1]);s.position.copy(pos);s.userData={i:i,base:1};group.add(s);sprites.push(s);
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),pos]),new THREE.LineBasicMaterial({color:new THREE.Color(k[1]),transparent:true,opacity:.32})));
+  for(var j=0;j<2;j++){var p=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),new THREE.MeshBasicMaterial({color:new THREE.Color(k[1])}));
+    p.userData={pos:pos,u:(i*.173+j*.5)%1};group.add(p);packets.push(p);}
+});
+var sp=[];for(var q=0;q<1600;q++){var a2=Math.random()*6.283,b=Math.acos(2*Math.random()-1),d=25+Math.random()*60;sp.push(d*Math.sin(b)*Math.cos(a2),d*Math.sin(b)*Math.sin(a2),d*Math.cos(b));}
+var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+var stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0x9fc4ff,size:.2,transparent:true,opacity:.75}));scene.add(stars);
+
+var wide=true;
+function resize(){var w=hero.clientWidth,hh=hero.clientHeight;renderer.setSize(w,hh,false);camera.aspect=w/hh;camera.updateProjectionMatrix();
+  wide=w/hh>1.15;group.position.set(wide?2.8:0,wide?0:-2.3,0);camera.position.z=wide?12.5:16;}
+window.addEventListener('resize',resize);resize();
+
+var drag=false,lx=0,ly=0,moved=0,vy=reduce?0:.004,mx=0,my=0,hover=null,burst=0,ray=new THREE.Raycaster(),pt=new THREE.Vector2();
+canvas.addEventListener('pointerdown',function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointerup',function(){drag=false;if(moved<6)burst=1;});
+canvas.addEventListener('pointermove',function(e){
+  var r=canvas.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);mx=pt.x;my=pt.y;
+  if(drag){var dx=e.clientX-lx,dy=e.clientY-ly;moved+=Math.abs(dx)+Math.abs(dy);group.rotation.y+=dx*.006;group.rotation.x=Math.max(-.8,Math.min(.8,group.rotation.x+dy*.004));lx=e.clientX;ly=e.clientY;}
+  ray.setFromCamera(pt,camera);var hit=ray.intersectObjects(sprites)[0];hover=hit?hit.object:null;
+  if(hover){var k=skills[hover.userData.i];tip.querySelector('b').textContent=k[0];tip.querySelector('span').textContent=k[2];
+    tip.style.left=Math.min(e.clientX+16,innerWidth-260)+'px';tip.style.top=(e.clientY+16)+'px';tip.style.opacity=1;}else tip.style.opacity=0;
+});
+canvas.addEventListener('pointerleave',function(){hover=null;tip.style.opacity=0;});
+
+var last=performance.now(),visible=true;
+new IntersectionObserver(function(e){visible=e[0].isIntersecting;}).observe(hero);
+function tick(now){requestAnimationFrame(tick);if(!visible){last=now;return;}
+  var dt=Math.min((now-last)/1000,.05),t=now/1000;last=now;burst*=.96;
+  if(!drag)group.rotation.y+=vy*(1+burst*6);
+  core.rotation.y=t*.45;core.rotation.x=t*.3;core2.rotation.y=-t*.3;core2.rotation.z=t*.2;
+  core.scale.setScalar(1+burst*.4);glow.scale.setScalar(5+Math.sin(t*2)*.3+burst*4);
+  nebula.rotation.y-=.0025;stars.rotation.y+=.0002;
+  shocks.forEach(function(s){var u=((t*.22)+s.userData.o)%1;s.scale.setScalar(1.6+u*8);s.material.opacity=.3*(1-u)+burst*.15;});
+  camera.position.x+=(mx*1.4-camera.position.x)*.04;camera.position.y+=(my*.9-camera.position.y)*.04;camera.lookAt(group.position.x*.3,0,0);
+  sprites.forEach(function(s){var tg=s===hover?1.28:1;s.userData.base+=(tg-s.userData.base)*.15;s.scale.set(2*s.userData.base,.5*s.userData.base,1);});
+  packets.forEach(function(p){p.userData.u=(p.userData.u+dt*(.3+burst*1.8))%1;p.position.copy(p.userData.pos).multiplyScalar(p.userData.u);});
+  canvas.style.cursor=hover?'pointer':'';
+  renderer.render(scene,camera);}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
