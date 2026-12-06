@@ -61,6 +61,8 @@ h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.02em;margin-bottom:8px}
 .big{grid-column:1/-1;border-color:rgba(139,92,246,.55)}
 .big h3{font-size:26px}
 .step{font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:700;color:var(--cy);margin-bottom:8px;transform:translateZ(24px)}
+.contact{display:block;text-decoration:none;color:inherit}
+.contact h3{overflow-wrap:anywhere}
 .cta{margin:90px 0 60px;padding:40px 32px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(34,211,238,.2),rgba(139,92,246,.26));display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .cta p{margin:6px 0 0;color:var(--muted)}
 .nogl #c,.nogl .hint{display:none}.nogl .hero{height:auto;min-height:0;padding-bottom:50px}
@@ -81,6 +83,7 @@ h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.02em;margin-bottom:8px}
     <div class="btns">
       <a class="btn p" href="https://www.linkedin.com/in/vishal-rana-7a817a251/" target="_blank" rel="noopener">Connect on LinkedIn</a>
       <a class="btn" href="#stack">See my stack</a>
+      <a class="btn" href="#contact">Contact me</a>
     </div>
     <div class="term"><div class="tb"><i></i><i></i><i></i><span>sre-console (demo)</span></div><pre id="tout"></pre></div>
   </div>
@@ -125,9 +128,22 @@ h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.02em;margin-bottom:8px}
     </div>
   </section>
 
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="sub">The quickest ways to reach me.</p>
+    <div class="grid">
+      <a class="tilt contact" href="mailto:vr576293@gmail.com"><div class="step">Email</div><h3>vr576293@gmail.com</h3><p>Best for roles and project enquiries.</p></a>
+      <a class="tilt contact" href="tel:+917310712052"><div class="step">Phone</div><h3>+91 73107 12052</h3><p>Tap to call on mobile.</p></a>
+      <a class="tilt contact" href="https://www.linkedin.com/in/vishal-rana-7a817a251/" target="_blank" rel="noopener"><div class="step">LinkedIn</div><h3>Vishal Rana</h3><p>Connect or send a message.</p></a>
+    </div>
+  </section>
+
   <div class="cta">
     <div><h2>Let’s talk reliability</h2><p>Open to SRE and platform roles.</p></div>
-    <a class="btn p" href="https://www.linkedin.com/in/vishal-rana-7a817a251/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    <div class="btns">
+      <a class="btn p" href="https://www.linkedin.com/in/vishal-rana-7a817a251/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn" href="mailto:vr576293@gmail.com">Email me</a>
+    </div>
   </div>
 </main>
 
@@ -153,8 +169,8 @@ for(var r=0;r<2;r++)skills.forEach(function(k){h+='<span class="chip" style="--c
 mq.innerHTML=h;
 
 // cursor glow
-var glow=document.getElementById('glow');
-document.addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+var cursorGlow=document.getElementById('glow');
+document.addEventListener('pointermove',function(e){cursorGlow.style.left=e.clientX+'px';cursorGlow.style.top=e.clientY+'px';});
 
 // card tilt + reveal
 var tilts=document.querySelectorAll('.tilt');
@@ -196,8 +212,8 @@ function glowTex(){var c=document.createElement('canvas');c.width=c.height=128;v
 var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,1),new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.95}));
 var core2=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,0),new THREE.MeshBasicMaterial({color:0x8b5cf6,wireframe:true,transparent:true,opacity:.5}));
 var inner=new THREE.Mesh(new THREE.SphereGeometry(.62,32,32),new THREE.MeshBasicMaterial({color:0x2f6bff}));
-var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));glow.scale.set(5,5,1);
-group.add(core,core2,inner,glow);
+var coreGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));coreGlow.scale.set(5,5,1);
+group.add(core,core2,inner,coreGlow);
 [2.3,3.2,4.1].forEach(function(r,i){var m=new THREE.Mesh(new THREE.TorusGeometry(r,.014,8,160),new THREE.MeshBasicMaterial({color:i%2?0x8b5cf6:0x22d3ee,transparent:true,opacity:.4}));
   m.rotation.x=Math.PI/2+(i-1)*.35;m.rotation.y=i*.5;group.add(m);});
 // shock spheres
@@ -251,7 +267,7 @@ function tick(now){requestAnimationFrame(tick);if(!visible){last=now;return;}
   var dt=Math.min((now-last)/1000,.05),t=now/1000;last=now;burst*=.96;
   if(!drag)group.rotation.y+=vy*(1+burst*6);
   core.rotation.y=t*.45;core.rotation.x=t*.3;core2.rotation.y=-t*.3;core2.rotation.z=t*.2;
-  core.scale.setScalar(1+burst*.4);glow.scale.setScalar(5+Math.sin(t*2)*.3+burst*4);
+  core.scale.setScalar(1+burst*.4);coreGlow.scale.setScalar(5+Math.sin(t*2)*.3+burst*4);
   nebula.rotation.y-=.0025;stars.rotation.y+=.0002;
   shocks.forEach(function(s){var u=((t*.22)+s.userData.o)%1;s.scale.setScalar(1.6+u*8);s.material.opacity=.3*(1-u)+burst*.15;});
   camera.position.x+=(mx*1.4-camera.position.x)*.04;camera.position.y+=(my*.9-camera.position.y)*.04;camera.lookAt(group.position.x*.3,0,0);
